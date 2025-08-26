@@ -1,0 +1,66 @@
+[gd_scene load_steps=9 format=3 uid="uid://d0t733gssrf1b"]
+
+[ext_resource type="Texture2D" uid="uid://b60heyx0uh8e3" path="res://assets/sprites/prototype_player.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://dqmok0sw6ydru" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://bpogjck601vec" path="res://assets/sprites/plow_player_prototype.png" id="3_dqkch"]
+[ext_resource type="Script" uid="uid://bekbbplo1txhx" path="res://scripts/player-area.gd" id="3_qhqgy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qhqgy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_3vyb7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_dqkch")
+}],
+"loop": true,
+"name": &"plow",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
+size = Vector2(12, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhqgy"]
+size = Vector2(14, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dqkch"]
+size = Vector2(40, 38)
+
+[node name="player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 32769
+script = ExtResource("1_g2els")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_qhqgy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_g2els")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 9
+collision_mask = 2057
+script = ExtResource("3_qhqgy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_qhqgy")
+
+[node name="icebreaker" type="Area2D" parent="."]
+collision_layer = 2048
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="icebreaker"]
+shape = SubResource("RectangleShape2D_dqkch")
+
+[node name="walk" type="Timer" parent="."]
+wait_time = 0.2
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="timeout" from="walk" to="." method="_on_walk_timeout"]

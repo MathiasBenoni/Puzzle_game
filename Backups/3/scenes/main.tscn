@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3 uid="uid://dntjkyh4dghr1"]
+
+[ext_resource type="Script" uid="uid://blxulk6e2ec3d" path="res://scripts/main.gd" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://d0t733gssrf1b" path="res://scenes/player.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://bw5aid6hgvww4" path="res://scenes/levels/5.tscn" id="3_sugp2"]
+
+[node name="main" type="Node2D"]
+script = ExtResource("1_jyhfs")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(137, 80)
+zoom = Vector2(9.5, 9.5)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera2D"]
+layer = 2
+visible = false
+
+[node name="Label" type="Label" parent="Camera2D/CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 147.0
+offset_top = -27.0
+offset_right = 328.0
+offset_bottom = -514.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "You better not mess this up"
+metadata/_edit_use_anchors_ = true
+
+[node name="player" parent="." instance=ExtResource("2_0wfyh")]
+z_index = 1
+position = Vector2(24, 136)
+
+[node name="prestart" type="Timer" parent="."]
+wait_time = 5.0
+
+[node name="one" parent="." instance=ExtResource("3_sugp2")]

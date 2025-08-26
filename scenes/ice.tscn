@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://cphws8jm2r3ov"]
+
+[ext_resource type="Script" uid="uid://cbmkjboe1u3bb" path="res://scripts/ice.gd" id="1_hdoyw"]
+[ext_resource type="Texture2D" uid="uid://dqqiw16dimcsb" path="res://assets/sprites/ice_prototype.png" id="1_loxpn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hdoyw"]
+size = Vector2(16, 16)
+
+[node name="ice" type="Area2D"]
+collision_layer = 0
+collision_mask = 2048
+script = ExtResource("1_hdoyw")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_hdoyw")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+texture = ExtResource("1_loxpn")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

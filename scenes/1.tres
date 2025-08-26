@@ -1,0 +1,52 @@
+[gd_resource type="TileSet" load_steps=12 format=3 uid="uid://dxbofs7kuobwn"]
+
+[ext_resource type="Texture2D" uid="uid://bjk7acmjioimu" path="res://assets/sprites/prototype.png" id="1_iqub6"]
+[ext_resource type="PackedScene" uid="uid://cphws8jm2r3ov" path="res://scenes/ice.tscn" id="2_7djav"]
+[ext_resource type="PackedScene" uid="uid://dparyjjfp5vbn" path="res://scenes/fire.tscn" id="3_uxm6d"]
+[ext_resource type="PackedScene" uid="uid://be22sby4p5bpr" path="res://scenes/plow.tscn" id="4_7djav"]
+[ext_resource type="PackedScene" uid="uid://tjmof6wrxfbd" path="res://scenes/goal.tscn" id="4_beqar"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_le1x0"]
+texture = ExtResource("1_iqub6")
+0:0/0 = 0
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_f00r8"]
+scenes/1/scene = ExtResource("2_7djav")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_4o7q8"]
+scenes/1/scene = ExtResource("3_uxm6d")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_uxm6d"]
+scenes/4/scene = ExtResource("4_7djav")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f00r8"]
+texture = ExtResource("1_iqub6")
+0:0/0 = 0
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+0:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_le1x0"]
+scenes/1/scene = ExtResource("4_beqar")
+
+[resource]
+physics_layer_0/collision_layer = 32768
+sources/0 = SubResource("TileSetAtlasSource_le1x0")
+sources/4 = SubResource("TileSetAtlasSource_f00r8")
+sources/5 = SubResource("TileSetScenesCollectionSource_le1x0")
+sources/1 = SubResource("TileSetScenesCollectionSource_f00r8")
+sources/2 = SubResource("TileSetScenesCollectionSource_4o7q8")
+sources/3 = SubResource("TileSetScenesCollectionSource_uxm6d")

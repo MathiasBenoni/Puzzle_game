@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://tjmof6wrxfbd"]
+
+[ext_resource type="Texture2D" uid="uid://q52l5sgcacr8" path="res://assets/sprites/goal.png" id="1_jbojv"]
+[ext_resource type="Script" uid="uid://cb01au55a5gs8" path="res://scripts/goal.gd" id="1_sx1j4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sx1j4"]
+size = Vector2(16, 16)
+
+[node name="goal" type="Area2D"]
+collision_layer = 32768
+collision_mask = 3
+script = ExtResource("1_sx1j4")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_jbojv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_sx1j4")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
